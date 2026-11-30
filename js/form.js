@@ -1,5 +1,6 @@
 import { isEscapeKey } from './util.js';
 import { initScale, resetScale } from './scale.js';
+import { initEffects, resetEffects } from './effect.js';
 
 const MAX_HASHTAG_COUNT = 5;
 const MAX_COMMENT_LENGTH = 140;
@@ -34,6 +35,7 @@ const showModal = () => {
 const hideModal = () => {
   formElement.reset();
   resetScale();
+  resetEffects();
   pristine.reset();
   overlayElement.classList.add('hidden');
   bodyElement.classList.remove('modal-open');
@@ -113,6 +115,7 @@ pristine.addValidator(
 
 const initUploadForm = () => {
   initScale();
+  initEffects();
   fileFieldElement.addEventListener('change', onFileInputChange);
   cancelButtonElement.addEventListener('click', onCancelButtonClick);
   formElement.addEventListener('submit', onFormSubmit);
