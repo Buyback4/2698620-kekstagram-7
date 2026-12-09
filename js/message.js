@@ -1,5 +1,7 @@
 import { isEscapeKey } from './util.js';
 
+const MESSAGE_Z_INDEX = '100';
+
 const bodyElement = document.querySelector('body');
 const successTemplateElement = document.querySelector('#success')
   .content
@@ -40,6 +42,7 @@ const showMessage = (templateElement, closeButtonSelector) => {
   const messageElement = templateElement.cloneNode(true);
   const closeButtonElement = messageElement.querySelector(closeButtonSelector);
 
+  messageElement.style.zIndex = MESSAGE_Z_INDEX;
   activeMessageElement = messageElement;
   closeButtonElement.addEventListener('click', onCloseButtonClick);
   document.addEventListener('keydown', onDocumentKeydown);
