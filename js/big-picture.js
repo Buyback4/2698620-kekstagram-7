@@ -4,13 +4,17 @@ const COMMENTS_PER_PORTION = 5;
 const AVATAR_SIZE = 35;
 
 const bigPictureElement = document.querySelector('.big-picture');
-const closeButtonElement = bigPictureElement.querySelector('.big-picture__cancel');
+const closeButtonElement = bigPictureElement
+  .querySelector('.big-picture__cancel');
 const imageElement = bigPictureElement.querySelector('.big-picture__img img');
 const likesCountElement = bigPictureElement.querySelector('.likes-count');
 const captionElement = bigPictureElement.querySelector('.social__caption');
-const commentsListElement = bigPictureElement.querySelector('.social__comments');
-const commentCountElement = bigPictureElement.querySelector('.social__comment-count');
-const commentsLoaderElement = bigPictureElement.querySelector('.comments-loader');
+const commentsListElement = bigPictureElement
+  .querySelector('.social__comments');
+const commentCountElement = bigPictureElement
+  .querySelector('.social__comment-count');
+const commentsLoaderElement = bigPictureElement
+  .querySelector('.comments-loader');
 const bodyElement = document.querySelector('body');
 
 let commentsShown = 0;
@@ -57,7 +61,8 @@ const renderComments = () => {
   commentsListElement.append(fragment);
   commentsShown = commentsToRender;
 
-  commentCountElement.innerHTML = `${commentsShown} из <span class="comments-count">${comments.length}</span> комментариев`;
+  commentCountElement.innerHTML = `${commentsShown} из
+    <span class="comments-count">${comments.length}</span> комментариев`;
 };
 
 const onCommentsLoaderClick = (evt) => {
