@@ -2,6 +2,11 @@ import { isEscapeKey } from './util.js';
 
 const MESSAGE_Z_INDEX = '100';
 
+const CloseButtonSelector = {
+  SUCCESS: '.success__button',
+  ERROR: '.error__button',
+};
+
 const bodyElement = document.querySelector('body');
 const successTemplateElement = document.querySelector('#success')
   .content
@@ -52,11 +57,11 @@ const showMessage = (templateElement, closeButtonSelector) => {
 };
 
 const showSuccessMessage = () => {
-  showMessage(successTemplateElement, '.success__button');
+  showMessage(successTemplateElement, CloseButtonSelector.SUCCESS);
 };
 
 const showErrorMessage = () => {
-  showMessage(errorTemplateElement, '.error__button');
+  showMessage(errorTemplateElement, CloseButtonSelector.ERROR);
 };
 
 export { isMessageOpen, showSuccessMessage, showErrorMessage };

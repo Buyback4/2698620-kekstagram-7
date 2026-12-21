@@ -61,8 +61,10 @@ const renderComments = () => {
   commentsListElement.append(fragment);
   commentsShown = commentsToRender;
 
-  commentCountElement.innerHTML = `${commentsShown} из
-    <span class="comments-count">${comments.length}</span> комментариев`;
+  const commentsCountMarkup =
+    `<span class="comments-count">${comments.length}</span>`;
+  commentCountElement.innerHTML =
+    `${commentsShown} из ${commentsCountMarkup} комментариев`;
 };
 
 const onCommentsLoaderClick = (evt) => {
