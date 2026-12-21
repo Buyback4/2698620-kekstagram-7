@@ -11,6 +11,13 @@ import {
 const MAX_HASHTAG_COUNT = 5;
 const MAX_COMMENT_LENGTH = 140;
 const VALID_SYMBOLS = /^#[a-zа-яё0-9]{1,19}$/i;
+const FILE_TYPES = ['jpg', 'jpeg', 'png'];
+
+const ValidatorPriority = {
+  COUNT: 1,
+  UNIQUE: 2,
+  PATTERN: 3,
+};
 
 const ErrorText = {
   INVALID_COUNT: `Максимум ${MAX_HASHTAG_COUNT} хэш-тегов`,
@@ -32,6 +39,10 @@ const submitButtonElement = formElement.querySelector('.img-upload__submit');
 const fileFieldElement = formElement.querySelector('.img-upload__input');
 const hashtagFieldElement = formElement.querySelector('.text__hashtags');
 const commentFieldElement = formElement.querySelector('.text__description');
+const photoPreviewElement = formElement
+  .querySelector('.img-upload__preview img');
+const effectPreviewElements = formElement
+  .querySelectorAll('.effects__preview');
 
 const pristine = new Pristine(formElement, {
   classTo: 'img-upload__field-wrapper',
@@ -69,6 +80,11 @@ const isTextFieldFocused = () =>
   document.activeElement === hashtagFieldElement ||
   document.activeElement === commentFieldElement;
 
+const isValidType = (file) => {
+  const fileName = file.name.toLowerCase();
+  return FILE_TYPES.some((type) => fileName.endsWith(type));
+};
+
 const normalizeTags = (tagString) => tagString
   .trim()
   .split(' ')
@@ -99,6 +115,16 @@ const onCancelButtonClick = () => {
 };
 
 const onFileInputChange = () => {
+  const file = fileFieldElement.files[0];
+
+  if (file && isValidType(file)) {
+    const fileUrl = URL.createObjectURL(file);
+    photoPreviewElement.src = fileUrl;
+    effectPreviewElements.forEach((previewElement) => {
+      previewElement.style.backgroundImage = `url('${fileUrl}')`;
+    });
+  }
+
   showModal();
 };
 
@@ -125,7 +151,7 @@ pristine.addValidator(
   hashtagFieldElement,
   hasValidTags,
   ErrorText.INVALID_PATTERN,
-  3,
+  ValidatorPriority.PATTERN,
   true
 );
 
@@ -133,7 +159,7 @@ pristine.addValidator(
   hashtagFieldElement,
   hasUniqueTags,
   ErrorText.NOT_UNIQUE,
-  2,
+  ValidatorPriority.UNIQUE,
   true
 );
 
@@ -141,7 +167,7 @@ pristine.addValidator(
   hashtagFieldElement,
   hasValidCount,
   ErrorText.INVALID_COUNT,
-  1,
+  ValidatorPriority.COUNT,
   true
 );
 
